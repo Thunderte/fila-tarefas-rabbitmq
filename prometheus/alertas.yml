@@ -1,0 +1,18 @@
+groups:
+  - name: tarefas
+    rules:
+      - alert: MuitasTarefasPendentes
+        expr: rabbitmq_detailed_queue_messages{queue="tarefas"} > 10
+        for: 5s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Há {{ $value }} mensagens pendentes na fila tarefas (limite: 10)"
+
+      - alert: ConsumidorParado
+        expr: up{job="consumidor"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "O consumidor de tarefas está fora do ar"

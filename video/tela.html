@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:1600px;height:900px;background:#0b0c0e;color:#e6e6e6;font-family:Helvetica,Arial,sans-serif;overflow:hidden}
+#legenda{height:64px;padding:0 24px;display:flex;align-items:center;font-size:24px;font-weight:600;background:#1f3a5f}
+main{display:flex;height:836px}#term{width:600px;padding:14px 18px;overflow:hidden;font:15px/1.5 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-right:1px solid #333}
+iframe{border:0;width:1000px;height:836px}.cmd{color:#7ee787;font-weight:bold}.alerta{color:#ffb454}</style>
+<div id="legenda"></div><main><div id="term"></div><iframe src="http://localhost:3000/d/tarefas/fila-de-tarefas?kiosk&theme=dark&refresh=2s&from=now-2m&to=now"></iframe></main>
+<script>
+function legenda(t){document.getElementById('legenda').textContent=t}
+function linha(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.className=c;const e=document.getElementById('term');e.append(d);e.scrollTop=e.scrollHeight}
+</script>
